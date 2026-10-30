@@ -1,0 +1,155 @@
+{
+  "scope": "Native Linux Objective-C source API subset. Guest and experimental system coverage are recorded separately.",
+  "verified_gpu": "Intel(R) UHD Graphics (ICL GT1)",
+  "integration_tests_passed": 12,
+  "calls": [
+    {
+      "selector": "MTLCreateSystemDefaultDevice",
+      "mapping": "Select hardware Vulkan using BEER_GPU or the installed preference; Intel UHD currently selected"
+    },
+    {
+      "selector": "MTLDevice.newLibraryWithSource:options:error:",
+      "mapping": "MSL source subset translated to GLSL and validated SPIR-V"
+    },
+    {
+      "selector": "MTLLibrary.newFunctionWithName:",
+      "mapping": "Resolve translated entry point from compiler manifest"
+    },
+    {
+      "selector": "MTLDevice.newRenderPipelineStateWithDescriptor:error:",
+      "mapping": "RGBA8 triangle-list Vulkan graphics pipeline"
+    },
+    {
+      "selector": "MTLDevice.newCommandQueue",
+      "mapping": "Single Vulkan graphics queue, synchronous submissions"
+    },
+    {
+      "selector": "MTLCommandQueue.commandBuffer",
+      "mapping": "Validated command recording state"
+    },
+    {
+      "selector": "MTLDevice.newTextureWithDescriptor:",
+      "mapping": "RGBA8Unorm shared offscreen render target, no mipmaps"
+    },
+    {
+      "selector": "MTLCommandBuffer.renderCommandEncoderWithDescriptor:",
+      "mapping": "One clear/store render pass"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.setRenderPipelineState:",
+      "mapping": "Bind translated pipeline"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.setVertexBytes:length:atIndex:",
+      "mapping": "Copy float binding 0 into vertex-stage push constants"
+    },
+    {
+      "selector": "MTLDevice.newBufferWithBytes:length:options:",
+      "mapping": "CPU-visible shared buffer; buffer 0 float lowers to push constant"
+    },
+    {
+      "selector": "MTLDevice.newBufferWithLength:options:",
+      "mapping": "Shared buffer allocation, up to 256 MiB"
+    },
+    {
+      "selector": "MTLBuffer.contents",
+      "mapping": "Mutable host pointer; latest shared contents read at command submission"
+    },
+    {
+      "selector": "MTLBuffer.length",
+      "mapping": "Allocated byte count"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.setVertexBuffer:offset:atIndex:",
+      "mapping": "Retain shared buffer and validate float binding 0 plus byte offset"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.setViewport:",
+      "mapping": "Dynamic Vulkan viewport, bounds and depth validation"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.setScissorRect:",
+      "mapping": "Dynamic Vulkan scissor; reject out-of-bounds rectangles"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.drawPrimitives:vertexStart:vertexCount:",
+      "mapping": "One non-indexed 3-vertex triangle per pass in this milestone"
+    },
+    {
+      "selector": "MTLRenderCommandEncoder.endEncoding",
+      "mapping": "Validate render encoder lifecycle"
+    },
+    {
+      "selector": "MTLCommandBuffer.commit",
+      "mapping": "Submit Vulkan commands and wait on fence"
+    },
+    {
+      "selector": "MTLCommandBuffer.waitUntilCompleted",
+      "mapping": "Synchronous submission completion"
+    },
+    {
+      "selector": "MTLCommandBuffer.status/error",
+      "mapping": "Completed/error status from command validation and Vulkan execution"
+    },
+    {
+      "selector": "MTLTexture.getBytes:bytesPerRow:fromRegion:mipmapLevel:",
+      "mapping": "Validated RGBA8 subregion readback with caller row stride"
+    }
+  ],
+  "not_implemented": [
+    "General Apple Metal framework binary ABI beyond the experimental factory hook",
+    "System-wide resource and multi-process graphics transport",
+    "AIR/metallib input",
+    "texture sampling",
+    "indexed/instanced draws",
+    "compute",
+    "Metal heaps/fences/events",
+    "CoreAnimation/IOSurface integration"
+  ],
+  "native_validation_note": "12 hardware tests passed on Intel after switching away from the failed AMD device.",
+  "experimental_system_interception": {
+    "tested": true,
+    "guest": "full restored iOS 14 18A5351d",
+    "entry": "Apple Metal.framework MTLCreateSystemDefaultDevice -> Beer provider",
+    "caller": "root/mobile beer-system-probe plus real backboardd library/function setup",
+    "device_name_and_queue_tested": true,
+    "ui_callers_verified": true,
+    "ui_frames_rendered": 0,
+    "boot_screen_verified": false,
+    "lockscreen_verified": false,
+    "software_rendering_patches": false,
+    "render_probe_frames": 24,
+    "render_probe_gpu": "Intel(R) UHD Graphics (ICL GT1)",
+    "real_apple_descriptors_tested": true,
+    "function_type_metadata_tested": true,
+    "compiled_air_probe_frames": 18,
+    "source_probe_frames": 6,
+    "broker_verified_uids": [
+      0,
+      501
+    ]
+  },
+  "independent_compiled_air": {
+    "implementation": "original Beer reader/lowering/cache; generic LLVM/glslang/SPIR-V tools",
+    "metal2vulkan_used": false,
+    "compiler_source_fingerprint": "c55caacd19d2985fb254db667f01a5822c4d78f8e1ff4bd097d092498cfd82fd",
+    "host_checks_passed": 23,
+    "measured_host_frames": 600,
+    "guest_compiled_probe_frames": 18,
+    "guest_proof": "ui-lab/system-metal-hook/attempts/20261030-123935/compiled-proof.json",
+    "typed_function_constants": "indexed and named; bool/uchar/ushort/uint/int",
+    "half_support": "basic arithmetic/conversions/varyings/output using GPU float32 plus binary16 rounding; not bit-exact Apple math",
+    "actual_quartzcore_functions_observed": [
+      "downsample_4_frag_lph",
+      "downsample_blur_vert_lph"
+    ],
+    "actual_quartzcore_shader_draws": 0,
+    "remaining": [
+      "private/sampled textures and formats",
+      "uploads/blits",
+      "attribute and general constant-buffer binding",
+      "2D sampling and shuffles",
+      "IOSurface/display presentation"
+    ]
+  }
+}

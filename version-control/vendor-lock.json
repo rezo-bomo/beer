@@ -1,0 +1,81 @@
+{
+  "scope": "Dependency revisions plus existing local source deltas; nested repositories are preserved independently.",
+  "dependencies": [
+    {
+      "path": "src/InfernoFSPatcher",
+      "revision": "3008aaaa0909824a71ee3040c9edc58703c250f5",
+      "branch": null
+    },
+    {
+      "path": "src/apple-libdispatch",
+      "revision": "323b9b4e0ca05d6c56a0c2f2d7d8d47363e612b7",
+      "branch": "main"
+    },
+    {
+      "path": "src/cctools-port",
+      "revision": "904de2a71d4da6a9b30d2efaf912a10ddc7d9ddb",
+      "branch": "1030.6.3-ld64-956.6"
+    },
+    {
+      "path": "src/idevicerestore",
+      "revision": "3947045485f665bd9151d030eebb0ffd16cbe6a6",
+      "branch": "master",
+      "local_patch": "version-control/vendor-patches/idevicerestore.patch",
+      "local_patch_sha256": "3dd0441f98e6a6b6efc2699c8a98109c71725e763f7aeda980491bdc478bd5ee",
+      "untracked_source_snapshots": [
+        {
+          "vendor_path": "tests/asr_transport_test.c",
+          "snapshot": "version-control/vendor-untracked/idevicerestore/tests/asr_transport_test.c",
+          "sha256": "10691c3fbb858173cc497eb88cfcae99723655b6e96bd2b7d8bfad7615b04e82"
+        }
+      ]
+    },
+    {
+      "path": "src/ldid",
+      "revision": "af86971ae72ec3ed3d0a699107c4e882324c941b",
+      "branch": "master"
+    },
+    {
+      "path": "src/libimobiledevice-glue",
+      "revision": "114098d30e783fbb3def5c9b49427a86621cfcb1",
+      "branch": null
+    },
+    {
+      "path": "src/libirecovery",
+      "revision": "6b3584387133196824812a34a7b2b7442164309c",
+      "branch": null
+    },
+    {
+      "path": "src/linux-restore-reference",
+      "revision": "38f5665ecfc98ca2e5b32809717b81fc978cbbcd",
+      "branch": "linux-restore",
+      "deleted_paths_record": "version-control/vendor-patches/linux-restore-reference.deleted-paths.txt",
+      "deleted_path_count": 4616,
+      "deletion_note": "Existing cropped/deleted vendor worktree state recorded without changing it; no mass deletion patch is applied."
+    },
+    {
+      "path": "src/metal2vulkan",
+      "revision": "219f01365dc4c8eb346816c405b5b17403793764",
+      "branch": "development"
+    },
+    {
+      "path": "src/usbmuxd",
+      "revision": "79c8b38d1488a6b07e1e68f39d8caec3f1a45622",
+      "branch": null,
+      "local_patch": "version-control/vendor-patches/usbmuxd.patch",
+      "local_patch_sha256": "47a970bdf844cac01bdd0f1e210625f1d1fc1335232194462d50ed87ffe2bde5"
+    },
+    {
+      "path": "src/xpwn",
+      "revision": "20c32e5c12d1b22a9d55a59a0ff6267f539b77f4",
+      "branch": "master"
+    },
+    {
+      "path": "src/inferno",
+      "kind": "existing extracted source tree without Git metadata",
+      "declared_revision": "cc4302a99167abec69b714cfd00c38caece7e7de",
+      "local_patch": "src/beer-metal/inferno-simulated-sep.patch",
+      "note": "The full vendor source tree is excluded from the Beer source repository; preserve the existing tree and rebuild separately."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "companion_image": {
+    "url": "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img",
+    "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94"
+  },
+  "sources": {
+    "idevicerestore": {
+      "revision": "3947045485f665bd9151d030eebb0ffd16cbe6a6",
+      "origin": "https://github.com/TrungNguyen1909/idevicerestore.git"
+    },
+    "usbmuxd": {
+      "revision": "79c8b38d1488a6b07e1e68f39d8caec3f1a45622",
+      "origin": "https://github.com/libimobiledevice/usbmuxd.git"
+    },
+    "libirecovery": {
+      "revision": "6b3584387133196824812a34a7b2b7442164309c",
+      "origin": "https://github.com/libimobiledevice/libirecovery.git"
+    },
+    "libimobiledevice-glue": {
+      "revision": "114098d30e783fbb3def5c9b49427a86621cfcb1",
+      "origin": "https://github.com/libimobiledevice/libimobiledevice-glue.git"
+    },
+    "InfernoFSPatcher": {
+      "revision": "3008aaaa0909824a71ee3040c9edc58703c250f5",
+      "origin": "https://git.chefkiss.dev/AppleHax/InfernoFSPatcher.git"
+    },
+    "linux-restore-reference": {
+      "revision": "38f5665ecfc98ca2e5b32809717b81fc978cbbcd",
+      "origin": "https://github.com/raafatabualazm/ios-linux-emulator.git"
+    }
+  }
+}

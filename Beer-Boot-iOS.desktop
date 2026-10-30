@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Boot iOS
+Comment=Beer 0.1.0-dev.1 development snapshot
+Terminal=true
+Exec=/home/rezo_bomo/beer/bin/beer boot
+Icon=computer

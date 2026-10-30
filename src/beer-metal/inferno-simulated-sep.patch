@@ -1,0 +1,12 @@
+--- a/include/hw/arm/apple-silicon/boot.h
++++ b/include/hw/arm/apple-silicon/boot.h
+@@ -21,7 +21,8 @@
+ #define HW_ARM_APPLE_SILICON_BOOT_H
+ 
+ // #define ENABLE_BASEBAND
+-#define ENABLE_DATA_ENCRYPTION
++// Beer lab: simulated SEP requires the unencrypted research configuration.
++// #define ENABLE_DATA_ENCRYPTION
+ 
+ #include "qemu/osdep.h"
+ #include "exec/hwaddr.h"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Metal Triangle (Intel Vulkan)
+Comment=Native Metal source API subset on Intel hardware Vulkan
+Terminal=false
+Exec=/home/rezo_bomo/beer/bin/beer triangle
+Icon=video-display

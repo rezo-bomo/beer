@@ -1,0 +1,37 @@
+{
+  "name": "Beer",
+  "version": "0.1.0-dev.3",
+  "channel": "development",
+  "status": "ios14-guest-metal-source-subset-vulkan-verified",
+  "description": "An experimental Metal translation layer for iOS guests in custom QEMU on Linux.",
+  "capabilities": {
+    "driver_research": "available",
+    "linux_emulator_setup": "built-and-restore-ramdisk-boot-verified",
+    "metal_triangle_fixture": "compiled-and-verified-on-intel-hardware-vulkan",
+    "guest_metal_frontend": "ios14-arm64-source-api-subset-verified",
+    "qemu_graphics_bridge": "bidirectional-uart-command-and-gpu-ack-verified",
+    "linux_render_backend": "vulkan-hardware-verified",
+    "shader_translation": "msl-source-subset-to-validated-spirv",
+    "metal_triangle_rendering": "ios14-guest-and-full-system-probe-frames-verified-on-intel-vulkan",
+    "native_metal_frontend": "objective-c-source-api-subset",
+    "native_vertex_buffers": "shared-float-binding-0-verified",
+    "viewport_and_scissor": "native-vulkan-verified",
+    "apple_metal_framework": "factory-entry-and-real-descriptor-render-probe-verified; system-ui-unverified",
+    "ios_ui": "not-verified"
+  },
+  "upstream_emulator": {
+    "name": "ChefKiss Inferno",
+    "revision": "cc4302a99167abec69b714cfd00c38caece7e7de"
+  },
+  "guest_target": {
+    "device": "iPhone12,1",
+    "device_class": "n104ap",
+    "ios_version": "14.0",
+    "build": "18A5351d"
+  },
+  "rendering": {
+    "gpu": "Intel",
+    "software_fallback": false,
+    "selection_reason": "AMD Radeon 530 runtime-resume failure; Intel hardware Vulkan verified"
+  }
+}

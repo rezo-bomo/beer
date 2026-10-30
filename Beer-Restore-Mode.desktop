@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Beer Restore Mode
+Comment=Beer 0.1.0-dev.1 development snapshot
+Terminal=true
+Exec=/home/rezo_bomo/beer/bin/beer restore-mode
+Icon=computer

@@ -1,0 +1,16 @@
+{
+  "project": "Beer",
+  "version": "0.1.0-dev.3",
+  "source_revision": "cc4302a99167abec69b714cfd00c38caece7e7de",
+  "original_ipsw": "/media/rezo_bomo/WinStorage/Codex/metal-qemu-research/ios-lab/downloads/iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw",
+  "build_tested": true,
+  "ios_boot_verified": false,
+  "metal_translation_implemented": false,
+  "restore_ramdisk_boot_verified": true,
+  "native_metal_subset_implemented": true,
+  "ios_guest_metal_source_api_verified": true,
+  "qemu_uart_graphics_bridge_verified": true,
+  "full_ios_ui_verified": false,
+  "apple_metal_framework_used": false,
+  "full_restore_last_attempt": "Failed: ASR stream corruption; transport fix unit-tested. Later retry panicked. Incomplete disks preserved separately; active state restored from pre-restore backup."
+}

@@ -1,0 +1,92 @@
+diff --git a/src/asr.c b/src/asr.c
+index a1aba76..056b0f8 100644
+--- a/src/asr.c
++++ b/src/asr.c
+@@ -181,13 +181,25 @@ int asr_send(asr_client_t asr, plist_t data)
+ 
+ int asr_send_buffer(asr_client_t asr, const char* data, uint32_t size)
+ {
+-	uint32_t bytes = 0;
+-	idevice_error_t device_error = IDEVICE_E_SUCCESS;
+-
+-	device_error = idevice_connection_send(asr->connection, data, size, &bytes);
+-	if (device_error != IDEVICE_E_SUCCESS || bytes != size) {
+-		error("ERROR: Unable to send data to ASR. Sent %u of %u bytes.\n", bytes, size);
+-		return -1;
++	uint32_t offset = 0;
++	unsigned stalled = 0;
++	while (offset < size) {
++		uint32_t bytes = 0;
++		idevice_error_t device_error = idevice_connection_send(asr->connection, data + offset, size - offset, &bytes);
++		if (bytes > size - offset || device_error != IDEVICE_E_SUCCESS) {
++			error("ERROR: ASR transport failed: code=%d sent=%u offset=%u total=%u. Restart restore; stream position is not recoverable.\n", device_error, bytes, offset, size);
++			return -1;
++		}
++		if (!bytes) {
++			if (++stalled > 3) {
++				error("ERROR: ASR transport made no progress at offset %u of %u.\n", offset, size);
++				return -1;
++			}
++			usleep(10000);
++			continue;
++		}
++		offset += bytes;
++		stalled = 0;
+ 	}
+ 
+ 	return 0;
+@@ -378,8 +390,8 @@ int asr_send_payload(asr_client_t asr, const char* filesystem)
+ 
+ 	int size = 0;
+ 	i = length;
+-	int retry = 3;
+-	while(i > 0 && retry >= 0) {
++	int result = 0;
++	while(i > 0) {
+ 		size = ASR_PAYLOAD_CHUNK_SIZE;
+ 		if (i < ASR_PAYLOAD_CHUNK_SIZE) {
+ 			size = i;
+@@ -387,18 +399,18 @@ int asr_send_payload(asr_client_t asr, const char* filesystem)
+ 
+ 		if (fread(data, 1, size, file) != (size_t)size) {
+ 			error("Error reading filesystem\n");
+-			retry--;
+-			continue;
++			result = -1;
++			break;
+ 		}
+ 
+ 		if (asr->checksum_chunks) {
+ 			SHA1((unsigned char*)data, size, (unsigned char*)(data+size));
+ 		}
+ 
+-		if (asr_send_buffer(asr, data, size+20) < 0) {
++		if (asr_send_buffer(asr, data, size + (asr->checksum_chunks ? 20 : 0)) < 0) {
+ 			error("ERROR: Unable to send filesystem payload\n");
+-			retry--;
+-			continue;
++			result = -1;
++			break;
+ 		}
+ 
+ 		bytes += size;
+@@ -413,5 +425,5 @@ int asr_send_payload(asr_client_t asr, const char* filesystem)
+ 
+ 	free(data);
+ 	fclose(file);
+-	return 0;
++	return result;
+ }
+diff --git a/src/ipsw.c b/src/ipsw.c
+index 639ecf5..483f176 100644
+--- a/src/ipsw.c
++++ b/src/ipsw.c
+@@ -134,7 +134,7 @@ int ipsw_print_info(const char* path)
+ 	}
+ 
+ 	plist_t manifest = NULL;
+-	plist_from_memory(plist_buf, plist_len, &manifest);
++	plist_from_memory(plist_buf, plist_len, &manifest, NULL);
+ 	free(plist_buf);
+ 
+ 	plist_t val;
