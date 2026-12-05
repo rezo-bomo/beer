@@ -1,0 +1,27 @@
+{
+  "name": "Beer",
+  "version": "0.1.0-dev.1",
+  "channel": "development",
+  "status": "research-and-emulator-bootstrap",
+  "description": "An experimental Metal translation layer for iOS guests in custom QEMU on Linux.",
+  "capabilities": {
+    "driver_research": "available",
+    "linux_emulator_setup": "prepared-not-build-tested",
+    "metal_triangle_fixture": "source-only",
+    "guest_metal_frontend": "not-implemented",
+    "qemu_graphics_bridge": "not-implemented",
+    "linux_render_backend": "not-implemented",
+    "shader_translation": "not-implemented",
+    "metal_triangle_rendering": "not-verified"
+  },
+  "upstream_emulator": {
+    "name": "ChefKiss Inferno",
+    "revision": "cc4302a99167abec69b714cfd00c38caece7e7de"
+  },
+  "guest_target": {
+    "device": "iPhone12,1",
+    "device_class": "n104ap",
+    "ios_version": "14.0",
+    "build": "18A5351d"
+  }
+}

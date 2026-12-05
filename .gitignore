@@ -10,6 +10,7 @@
 !/nettle-env.sh
 !/*.desktop
 !/version-control/
+!/docs/
 !/bin/
 /bin/*
 !/bin/beer
